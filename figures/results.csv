@@ -1,0 +1,14 @@
+features,model,AUC,accuracy,Dice@0.5,threshold,Dice@thr,Dice@thr (all 454 test)
+pixel,LogReg,0.815,0.718,0.053,0.716,0.071,
+pixel,kNN k=301,0.825,0.728,0.062,0.839,0.076,
+raw patch,LogReg,0.825,0.733,0.052,0.786,0.082,
+raw patch,RandomForest,0.919,0.843,0.099,0.895,0.186,
+raw patch,MLP,0.909,0.826,0.104,0.895,0.17,
+hand-crafted,LogReg,0.845,0.751,0.061,0.86,0.128,
+hand-crafted,RandomForest,0.919,0.842,0.105,0.895,0.201,
+hand-crafted,MLP,0.922,0.845,0.103,0.931,0.212,
+NN patch,MLP 15x15,0.904,0.819,0.088,0.909,0.157,
+NN patch,CNN 15x15,0.95,0.873,0.144,0.94,0.342,
+NN patch,CNN 31x31,0.977,0.915,0.248,0.985,0.452,
+full image,FCN (dilated),0.971,0.89,0.3,0.971,0.492,0.477
+full image,U-Net,0.984,0.881,0.705,0.839,0.701,0.721

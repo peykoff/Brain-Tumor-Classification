@@ -1,0 +1,42 @@
+# Brain tumor segmentation on MRI
+
+SUPSI Computer Vision project: pixel-level segmentation of brain tumors (tumor vs. background) on T1-weighted contrast-enhanced MRI slices, going from single-pixel classifiers to a U-Net.
+
+Everything is in one notebook, [`brain_tumor_segmentation.ipynb`](brain_tumor_segmentation.ipynb), saved with its outputs. The figures it produces are in [`figures/`](figures/).
+
+## Dataset
+
+[Figshare Brain Tumor Dataset](https://figshare.com/articles/dataset/brain_tumor_dataset/1512427) (Cheng et al., 2015): 3064 slices from 233 patients with meningioma, glioma or pituitary tumor, each with a hand-drawn tumor mask.
+
+The dataset is not in the repository. To run the notebook, download it and unzip the four archives so the `.mat` files end up in `dataset/data/` (`dataset/data/1.mat` … `dataset/data/3064.mat`).
+
+Images are resized to 256×256, and the split is done by patient (70 / 15 / 15), so no patient appears in more than one set.
+
+## Contents
+
+| Part | Method |
+|---|---|
+| 1.1 | Pixel classifier on intensity only (logistic regression, kNN) |
+| 1.2 | 15×15 patches, raw pixels and hand-crafted features (logistic regression, random forest, MLP) |
+| 1.3 | MLP and CNN on patches (PyTorch) |
+| 2.1 | Fully convolutional network: the patch CNN applied to the whole image in one pass |
+| 2.2 | U-Net trained on whole images with BCE + Dice loss |
+
+## Results
+
+Dice on test images (threshold tuned on validation):
+
+| Single pixel | Patch features | CNN 31×31 | FCN | U-Net |
+|---|---|---|---|---|
+| 0.08 | 0.21 | 0.45 | 0.48 | **0.72** |
+
+The full table is in [`figures/results.csv`](figures/results.csv).
+
+## Running it
+
+```bash
+pip install -r requirements.txt
+jupyter notebook brain_tumor_segmentation.ipynb
+```
+
+The first run reads the `.mat` files and caches the preprocessed images in `cache/`. A full run takes about 50 minutes on an Apple M-series GPU (MPS); it also runs on CUDA or CPU.
