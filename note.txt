@@ -1,0 +1,11 @@
+aggiungere visualizzazioni diverese per diversi tipi di tumore
+    nella prima parte con pixel intensita
+
+aggiungere diversi valori k per il knn e diveverse viz 
+
+nel 1.2 specificare bene le hc feature metterle nel notebook 2
+
+sx immagine original - ground true - prob tumore e confronto single pixel e patch 
+
+
+patch tumore e non tumore 
