@@ -9,3 +9,16 @@ sx immagine original - ground true - prob tumore e confronto single pixel e patc
 
 
 patch tumore e non tumore 
+
+
+_____
+far vedere le patch e far capire se riesco a capire le classi da solo la patch e nel caso aumentare la dim della patch (?32x32) 
+
+far vedere auc come migliora nei vari metodi (?sottolineare i limiti che vengono risolti dal punto sucessivo)
+
+train a model per una task specifica e poi provare sul altri data set (forse un po forzata nel nostro caso ma ci sta provare)
+    per esempio provare in un altro data set 
+
+no trashold solo probabilità 
+
+nela presentazioen finale capire tutto ( fare flag AI su cose che non abbiamo capito al 100%)
