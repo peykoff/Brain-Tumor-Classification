@@ -40,3 +40,20 @@ jupyter notebook brain_tumor_segmentation.ipynb
 ```
 
 The first run reads the `.mat` files and caches the preprocessed images in `cache/`. A full run takes about 50 minutes on an Apple M-series GPU (MPS); it also runs on CUDA or CPU.
+
+## Working on separate notebooks (temporary)
+
+While working, the single notebook is split into one notebook per part, to be run in order:
+
+| Notebook | Part |
+|---|---|
+| `00_data.ipynb` | dataset, visualization, split |
+| `11_pixel.ipynb` | 1.1 pixel classifier |
+| `12_patch.ipynb` | 1.2 patch classifier |
+| `13_nn_patch.ipynb` | 1.3 MLP and CNN on patches |
+| `21_fcn.ipynb` | 2.1 FCN |
+| `22_unet.ipynb` | 2.2 U-Net |
+
+In every notebook the **first cell** (`[LOAD]`) reloads the variables of the previous notebooks from `cache/` and reads their functions from their `.ipynb` files, and the **last cell** (`[SAVE]`) saves the variables for the next ones. All the other cells are written exactly as in the single notebook.
+
+To merge them back: put the notebooks one after the other and delete the first and the last cell of each one.

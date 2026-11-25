@@ -1,3 +1,7 @@
+# TODO: NOT UPDATED - to be fixed at the end of the project.
+#   - written for the first draft (bozza.ipynb): pandas and pillow are used only there
+#   - missing: joblib (used by the [LOAD] / [SAVE] cells; for now it comes with scikit-learn)
+#   - check the versions against the environment actually used
 numpy>=2.1
 scipy>=1.14
 pandas>=2.2
