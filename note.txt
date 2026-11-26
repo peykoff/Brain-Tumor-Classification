@@ -10,6 +10,8 @@ sx immagine original - ground true - prob tumore e confronto single pixel e patc
 
 patch tumore e non tumore 
 
+quando si fa lo scaling fare prima un analisi sulla distribuzione di intensita
+
 
 _____
 far vedere le patch e far capire se riesco a capire le classi da solo la patch e nel caso aumentare la dim della patch (?32x32) 
