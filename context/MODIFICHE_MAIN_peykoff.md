@@ -1,6 +1,6 @@
 # Modifiche di peykoff su `main` → da portare su `refactor/notebooks`
 
-> **Aggiornato: 2026-12-01**
+> **Aggiornato: 2026-12-01** · ✅ **APPLICATE** il 2026-12-01 (le celle dei notebook sono identiche a `main.ipynb` @ `1dd77c6`, a parte `[LOAD]`/`[SAVE]`). Il file resta come documentazione.
 >
 > **Origine:** branch `main`, file `main.ipynb`, commit `4145062` (10:38) e `1dd77c6` (13:02) del 01/12/2026, autore **peykoff**.
 > Le modifiche sono state fatte sul notebook unico invece che sui notebook separati di questa branch.
@@ -56,7 +56,7 @@ best_k, best_threshold = d["best_k"], d["best_threshold"]   # k of the kNN and D
 ```
 (La 1.3 di main usa `val_px` e `y_val` per la validation di MLP e CNN.)
 
-**`12_patch.ipynb` → `[SAVE]`** (opzionale, se la parte 2 vuole confrontarsi con le feature hand-crafted): `"models_hc": models_hc`.
+**`12_patch.ipynb` → `[SAVE]`** (necessario, non opzionale): `models_hc`, `probs_hc`, `seg_hc`, ricaricati nei `[LOAD]` di 13/21/22. Senza, `run_definitions` andrebbe in errore su `models_hc["RF"].feature_importances_`.
 
 **`13_nn_patch.ipynb` → `[SAVE]`**: sostituire il TODO con
 ```python
@@ -72,13 +72,13 @@ Nota: la chiave del kNN in `models_11` / `probs_11` cambia da `"kNN (k=101)"` a 
 
 ## Checklist
 
-- [ ] `00_data.ipynb`: import (Keras)
-- [ ] `11_pixel.ipynb`: validation, scelta k, threshold + Dice, kNN con k diversi, risultati per tipo, commenti
-- [ ] `11_pixel.ipynb`: `[SAVE]` aggiornato
-- [ ] `12_patch.ipynb`: nome `"kNN"`, single pixel vs patch, feature hand-crafted, commenti
-- [ ] `13_nn_patch.ipynb`: parte 1.3 Keras completa, commenti, `[SAVE]`
-- [ ] `[LOAD]` di 12/13/21/22 aggiornati
-- [ ] Rieseguiti tutti i notebook in ordine
+- [x] `00_data.ipynb`: import (Keras)
+- [x] `11_pixel.ipynb`: validation, scelta k, threshold + Dice, kNN con k diversi, risultati per tipo, commenti
+- [x] `11_pixel.ipynb`: `[SAVE]` aggiornato
+- [x] `12_patch.ipynb`: nome `"kNN"`, single pixel vs patch, feature hand-crafted, commenti
+- [x] `13_nn_patch.ipynb`: parte 1.3 Keras completa, commenti, `[SAVE]`
+- [x] `[LOAD]` di 12/13/21/22 aggiornati
+- [ ] Rieseguiti tutti i notebook in ordine (da fare: Mattia)
 
 # Modifiche cella per cella
 

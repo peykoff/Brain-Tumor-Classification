@@ -1,26 +1,141 @@
-aggiungere visualizzazioni diverese per diversi tipi di tumore
-    nella prima parte con pixel intensita
+NOTE DEL PROGETTO
+Aggiornato: 2026-12-01
 
-aggiungere diversi valori k per il knn e diveverse viz 
+Per ogni nota:
+  SCRITTO  = la nota originale, come l'avevo scritta
+  CAPITO   = cosa vuol dire / cosa va fatto
+  STATO    = fatto / da fare / da chiedere al prof / per le conclusioni
 
-nel 1.2 specificare bene le hc feature metterle nel notebook 2
+RIEPILOGO
+  #   STATO                         ARGOMENTO
+  1   DA CHIEDERE AL PROF           pixel + coordinate come feature
+  2   FATTO (chiedere se tenere)    visualizzazioni per tipo di tumore (1.1)
+  3   FATTO                         diversi k per il kNN
+  4   DA FARE                       spiegare le feature hand-crafted + nota sulla SVM su 10'000 pixel
+  5   FATTO                         figura originale | ground truth | prob. single pixel | prob. patch
+  6   FATTO                         patch di tumore e di sfondo
+  7   DA FARE PIU' AVANTI           distribuzione delle intensita' prima dello scaling
+  8   DA FARE DOPO                  patch piu' grandi (31x31) se la 15x15 non basta
+  9   CONCLUSIONI                   come migliora l'AUC tra i metodi + limiti
+  10  CONCLUSIONI                   provare il modello su un altro dataset
+  11  DA FARE                       togliere threshold e Dice, solo probabilita'
+  12  CONCLUSIONI / PRESENTAZIONE   capire tutto, segnare le parti fatte con l'AI
 
-sx immagine original - ground true - prob tumore e confronto single pixel e patch 
 
+------------------------------------------------------------------------------------------
+1)
+SCRITTO: provare anche a fare un con pixel con feture cordinate
+CAPITO:  nella Parte 1.1 un classificatore sul singolo pixel che oltre all'intensita' usa
+         anche le coordinate del pixel (riga, colonna): 3 feature invece di 1. Stessi modelli
+         (LogReg, kNN) e stessi pixel, confronto con "solo intensita'" (AUC, mappe).
+         Scopo: vedere se sapere DOVE e' il pixel aiuta, e far notare il limite (il modello
+         impara dove di solito e' il tumore in questo dataset).
+STATO:   IN SOSPESO - chiedere al prof (domani) se farlo.
 
-patch tumore e non tumore 
+------------------------------------------------------------------------------------------
+2)
+SCRITTO: aggiungere visualizzazioni diverese per diversi tipi di tumore
+             nella prima parte con pixel intensita
+CAPITO:  nella Parte 1.1 mostrare i risultati separati per tipo di tumore
+         (meningioma, glioma, ipofisario).
+STATO:   FATTO (11_pixel): istogrammi di intensita' per tipo, AUC per tipo solo per LogReg
+         e kNN, un'immagine di test per tipo.
+         -> chiedere al prof se tenerle.
 
-quando si fa lo scaling fare prima un analisi sulla distribuzione di intensita
+------------------------------------------------------------------------------------------
+3)
+SCRITTO: aggiungere diversi valori k per il knn e diveverse viz
+CAPITO:  kNN con diversi k e visualizzazioni di come cambia.
+STATO:   FATTO (11_pixel): scelta di k sulla validation (k = 1, 5, 11, 21, 51, 101 -> scelto
+         101), curve P(tumor) vs intensita' per ogni k, 2 immagini segmentate con ogni k.
 
+------------------------------------------------------------------------------------------
+4)
+SCRITTO: nel 1.2 specificare bene le hc feature metterle nel notebook 2
+CAPITO:  nella Parte 1.2 (12_patch) spiegare bene le 7 feature hand-crafted.
+         Inoltre: mettere una nota sul fatto che la SVM e' allenata solo su un sottoinsieme
+         di 10'000 pixel su 86'120 (svm_subset) perche' troppo lenta: non l'abbiamo
+         allenata su tutti i dati, quindi il confronto con RF e MLP (allenati su tutti) non
+         e' perfettamente alla pari.
+STATO:   DA FARE.
+         C'e' gia': 7 feature con nome, mappe delle feature, training RF/SVM/MLP,
+         importanza delle feature nella RF.
+         Manca: tabella in markdown con cosa misura ogni feature e perche' e' utile
+         + la nota sulla SVM su 10'000 pixel (vale per patch grezze e feature hand-crafted).
 
-_____
-far vedere le patch e far capire se riesco a capire le classi da solo la patch e nel caso aumentare la dim della patch (?32x32) 
+------------------------------------------------------------------------------------------
+5)
+SCRITTO: sx immagine original - ground true - prob tumore e confronto single pixel e patch
+CAPITO:  figura da sinistra: immagine originale | ground truth | probabilita' di tumore,
+         per confrontare singolo pixel (1.1) e patch (1.2).
+STATO:   FATTO (12_patch, "Single pixel against patch"): immagine | ground truth |
+         P(tumor) singolo pixel (kNN) | P(tumor) patch 15x15 (RF), su 4 immagini di test.
 
-far vedere auc come migliora nei vari metodi (?sottolineare i limiti che vengono risolti dal punto sucessivo)
+------------------------------------------------------------------------------------------
+6)
+SCRITTO: patch tumore e non tumore
+CAPITO:  mostrare esempi di patch di tumore e di sfondo (com'e' l'input della 1.2).
+STATO:   FATTO (12_patch, "Example patches"): 10 patch di tumore e 10 di sfondo.
 
-train a model per una task specifica e poi provare sul altri data set (forse un po forzata nel nostro caso ma ci sta provare)
-    per esempio provare in un altro data set 
+------------------------------------------------------------------------------------------
+7)
+SCRITTO: quando si fa lo scaling fare prima un analisi sulla distribuzione di intensita
+CAPITO:  in 00_data, prima della normalizzazione (percentili 0.5 e 99.5), mostrare gli
+         istogrammi delle intensita' grezze di alcune immagini (ogni scansione ha una scala
+         diversa), dove cadono i percentili e il confronto prima/dopo.
+STATO:   DA FARE PIU' AVANTI (non subito).
 
-no trashold solo probabilità 
+------------------------------------------------------------------------------------------
+8)
+SCRITTO: far vedere le patch e far capire se riesco a capire le classi da solo la patch e
+         nel caso aumentare la dim della patch (?32x32)
+CAPITO:  capire se guardando solo la patch 15x15 si distingue tumore/sfondo; se no, il
+         contesto e' troppo piccolo -> provare patch piu' grandi (31x31: dispari, cosi' il
+         pixel ha un centro) e confrontare AUC e mappe con la 15x15.
+         Figura: stesse posizioni viste con patch 15x15 e 31x31.
+         (Nel commento della 1.3 c'e' gia' il limite: dentro un grande meningioma la patch
+         vede solo una zona chiara senza bordi.)
+STATO:   DA FARE DOPO.
 
-nela presentazioen finale capire tutto ( fare flag AI su cose che non abbiamo capito al 100%)
+------------------------------------------------------------------------------------------
+9)
+SCRITTO: far vedere auc come migliora nei vari metodi (?sottolineare i limiti che vengono
+         risolti dal punto sucessivo)
+CAPITO:  riepilogo finale: tabella + grafico a barre con l'AUC di tutti i metodi
+         (pixel -> patch -> hand-crafted -> MLP/CNN -> FCN -> U-Net) e per ogni passaggio
+         "limite -> come lo risolve il punto successivo".
+STATO:   CONCLUSIONI (alla fine, quando c'e' anche la Parte 2).
+
+------------------------------------------------------------------------------------------
+10)
+SCRITTO: train a model per una task specifica e poi provare sul altri data set (forse un po
+         forzata nel nostro caso ma ci sta provare)
+             per esempio provare in un altro data set
+CAPITO:  prendere il modello migliore (es. U-Net della Parte 2) e provarlo, senza
+         riallenarlo, su un altro dataset di MRI cerebrali con maschere: vedere se
+         generalizza o se ha imparato cose specifiche del nostro dataset (contrasto, scala,
+         posizione). Serve un secondo dataset compatibile da scaricare e preprocessare.
+STATO:   CONCLUSIONI.
+
+------------------------------------------------------------------------------------------
+11)
+SCRITTO: no trashold solo probabilità
+CAPITO:  nelle segmentazioni mostrare solo le mappe di probabilita' P(tumor), senza soglia.
+         Il Dice (sovrapposizione tra maschera predetta e vera) non e' nel corso: la consegna
+         chiede AUC, accuracy, confusion matrix e la visualizzazione delle maschere.
+STATO:   DA FARE: togliere
+         - in 11_pixel la sezione "Choosing the threshold on the validation set and Dice
+           score" e la colonna "P > 0.5" nella segmentazione;
+         - le mappe binarie (plot_binary_maps, soglia 0.5) in 12_patch e 13_nn_patch.
+         Tenere solo le mappe di probabilita'.
+
+------------------------------------------------------------------------------------------
+12)
+SCRITTO: nela presentazioen finale capire tutto ( fare flag AI su cose che non abbiamo
+         capito al 100%)
+CAPITO:  per la presentazione/orale capire tutto il notebook; segnare le parti fatte con
+         l'AI che non sono chiare al 100% e studiarle (o semplificarle/toglierle).
+         Elenco delle parti delicate da preparare in context/ (cache con hash, run_definitions
+         e [LOAD]/[SAVE], predizione in parallelo, BatchNormalization ed EarlyStopping nella
+         CNN, normalizzazione con percentili) con spiegazione semplice e possibili domande.
+STATO:   CONCLUSIONI / PRIMA DELLA PRESENTAZIONE.
