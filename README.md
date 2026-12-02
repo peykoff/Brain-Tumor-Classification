@@ -41,6 +41,12 @@ jupyter notebook brain_tumor_segmentation.ipynb
 
 The first run reads the `.mat` files and caches the preprocessed images in `cache/`. A full run takes about 50 minutes on an Apple M-series GPU (MPS); it also runs on CUDA or CPU.
 
+To skip training the Keras networks, copy the trained weights into the cache first (see [`trained_models/README.md`](trained_models/README.md)):
+
+```bash
+mkdir -p cache/memory && cp trained_models/keras-* cache/memory/
+```
+
 ## Working on separate notebooks (temporary)
 
 While working, the single notebook is split into one notebook per part, to be run in order:
