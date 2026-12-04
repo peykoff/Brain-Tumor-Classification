@@ -49,7 +49,7 @@ mkdir -p cache/memory && cp trained_models/keras-* cache/memory/
 
 ## Working on separate notebooks (temporary)
 
-While working, the single notebook is split into one notebook per part, to be run in order:
+While working, the single notebook is split into one notebook per part (run them in order the first time):
 
 | Notebook | Part |
 |---|---|
@@ -61,6 +61,10 @@ While working, the single notebook is split into one notebook per part, to be ru
 | `22_unet.ipynb` | 2.2 U-Net |
 | `23_unet_deep.ipynb` | 2.3 deeper U-Net, receptive field and tumor size |
 
-In every notebook the **first cell** (`[LOAD]`) reloads the variables of the previous notebooks from `cache/` and reads their functions from their `.ipynb` files, and the **last cell** (`[SAVE]`) saves the variables for the next ones. All the other cells are written exactly as in the single notebook.
+All the imports and functions are in [`common.py`](common.py), and every notebook starts with `from common import *`. Importing it also loads the dataset (from `cache/memory/` after the first time), splits it by patient and samples the pixels of Part 1.1, so every notebook works on the same data. There are no `[LOAD]`/`[SAVE]` cells.
 
-To merge them back: put the notebooks one after the other and delete the first and the last cell of each one.
+The trained models are saved **by name** in [`trained_models/`](trained_models/) (see its README). When the file of a model exists it is loaded and never trained again. The first cell of each notebook gets the results of the previous parts that it uses (`part_11()`, `part_12()`, ... in `common.py`) from these saved models, without training anything, so a notebook can be run on its own once the notebooks before it have been run once.
+
+The first run on a new computer trains only the models that are not in `trained_models/` yet: the scikit-learn models (a few minutes, in `11_pixel` and `12_patch`) and the deeper U-Net of `23_unet_deep` (about 2 hours on a Mac).
+
+To merge them back into one notebook: put the notebooks one after the other, delete the setup cell at the beginning of each notebook after `00_data`, and paste the content of `common.py` in place of `from common import *`.

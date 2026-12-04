@@ -17,3 +17,7 @@ venv/
 .DS_Store
 .vscode/
 .idea/
+
+# Trained scikit-learn models (60-70 MB each, trained again in a few minutes): only the Keras weights are in git
+trained_models/*.joblib
+!trained_models/*-history.joblib
