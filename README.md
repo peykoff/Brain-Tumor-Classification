@@ -59,6 +59,7 @@ While working, the single notebook is split into one notebook per part, to be ru
 | `13_nn_patch.ipynb` | 1.3 MLP and CNN on patches |
 | `21_fcn.ipynb` | 2.1 FCN |
 | `22_unet.ipynb` | 2.2 U-Net |
+| `23_unet_deep.ipynb` | 2.3 deeper U-Net, receptive field and tumor size |
 
 In every notebook the **first cell** (`[LOAD]`) reloads the variables of the previous notebooks from `cache/` and reads their functions from their `.ipynb` files, and the **last cell** (`[SAVE]`) saves the variables for the next ones. All the other cells are written exactly as in the single notebook.
 
