@@ -43,7 +43,7 @@ from sklearn.pipeline import make_pipeline
 import joblib
 from sklearn.metrics import (roc_auc_score, roc_curve, accuracy_score, confusion_matrix, ConfusionMatrixDisplay)
 import os
-#os.environ["KERAS_BACKEND"] = "torch"   # Keras runs on top of PyTorch, TensorFlow is not installed
+os.environ["KERAS_BACKEND"] = "torch"   # Keras runs on top of PyTorch, TensorFlow is not installed
 import torch                             # imported before keras, otherwise OpenMP is loaded twice and the kernel crashes
 import keras
 from keras.models import Sequential
