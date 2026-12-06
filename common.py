@@ -117,17 +117,22 @@ def cache_file(step, name, key, suffix=".joblib"):
 # Input: a function compute() without arguments and the inputs it depends on.
 # Returns compute(), saved on disk the first time and loaded the next times.
 # The file name contains the hash of the inputs, so a different input gives a different file.
-def cached(step, name, description, compute, *inputs):
+# mmap_mode="r": the arrays are not copied in RAM but read from the file only where they are used
+# (memory-mapped, read only), and several notebooks open at the same time share the same memory.
+def cached(step, name, description, compute, *inputs, mmap_mode=None):
     path = cache_file(step, name, joblib.hash(inputs))
     if USE_CACHE and path.exists():
         update_index(path, step, name, description)
-        return joblib.load(path)
+        return joblib.load(path, mmap_mode=mmap_mode)
     t0 = time.time()
     result = compute()
     if USE_CACHE:
         CACHE_DIR.mkdir(parents=True, exist_ok=True)
         joblib.dump(result, path)
         update_index(path, step, name, description, time.time() - t0)
+        if mmap_mode is not None:
+            del result                                   # free the copy in RAM, use the file from now on
+            return joblib.load(path, mmap_mode=mmap_mode)
     return result
 
 
@@ -294,6 +299,8 @@ def preprocess(img, msk):
 # All the .mat files read with load_slice and preprocessed: images, masks, labels and pids.
 # Reading the 3064 files takes about a minute, so the result is saved in cache/memory/ and loaded the next times
 # (computed again if the files or the code of load_slice and preprocess change).
+# The arrays are memory-mapped and read only (mmap_mode="r"): the 1 GB of images is not copied in the RAM of
+# every notebook. To change an image, make a copy first (for example images[i].copy()).
 def load_dataset():
     files = sorted(DATA_DIR.glob("*.mat"), key=lambda p: int(p.stem))
     assert len(files) > 0, f"no .mat files in {DATA_DIR}: download the dataset first (see README)"
@@ -311,7 +318,7 @@ def load_dataset():
 
     files_info = [(p.name, p.stat().st_size) for p in files]
     code = inspect.getsource(load_slice) + inspect.getsource(preprocess)
-    return cached("data", "dataset", f"{len(files)} slices, {S}x{S}", compute, files_info, S, code)
+    return cached("data", "dataset", f"{len(files)} slices, {S}x{S}", compute, files_info, S, code, mmap_mode="r")
 
 
 # Split the slices by patient: 70% of the patients for training, 15% for validation and 15% for test.
