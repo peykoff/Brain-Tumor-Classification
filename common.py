@@ -257,9 +257,7 @@ def load_saved_keras(name, build, loss, metrics):
         raise FileNotFoundError(f"{path} not found: run the notebook of that part first, it trains and saves the network")
     model = build()
     model.compile(optimizer=keras.optimizers.Adam(learning_rate=0.001), loss=loss, metrics=metrics)   # as when it was trained
-    with warnings.catch_warnings():   # only the weights are saved, not the optimizer: Keras warns about it
-        warnings.filterwarnings("ignore", message="Skipping variable loading for optimizer")
-        model.load_weights(path)
+    model.load_weights(path)
     return model
 
 
@@ -564,6 +562,25 @@ def plot_prob_maps(columns):
     for a in ax.flat:
         a.axis("off")
     fig.colorbar(veil, ax=ax, fraction=0.02, label="P(tumor)")
+    plt.show()
+
+
+# One row per test image: the segmentation P > threshold of every model, with the true border in cyan.
+# threshold_of gives the threshold of some models (name: threshold), the others use 0.5.
+def plot_binary_maps(columns, threshold_of=None):
+    threshold_of = threshold_of or {}
+    n = len(columns)
+    fig, ax = plt.subplots(len(show), n, figsize=(3.3 * n, 13))
+    for row, i in enumerate(show):
+        for col, (name, maps) in enumerate(columns.items()):
+            ax[row, col].imshow(maps[row] > threshold_of.get(name, 0.5), cmap="gray")
+            ax[row, col].contour(masks[i], colors="cyan", linewidths=0.8)
+
+    for col, name in enumerate(columns):
+        ax[0, col].set_title(f"{name}  P > {threshold_of.get(name, 0.5):g}")
+    for a in ax.flat:
+        a.axis("off")
+    plt.tight_layout()
     plt.show()
 
 
