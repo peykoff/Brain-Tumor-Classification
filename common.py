@@ -565,25 +565,6 @@ def plot_prob_maps(columns):
     plt.show()
 
 
-# One row per test image: the segmentation P > threshold of every model, with the true border in cyan.
-# threshold_of gives the threshold of some models (name: threshold), the others use 0.5.
-def plot_binary_maps(columns, threshold_of=None):
-    threshold_of = threshold_of or {}
-    n = len(columns)
-    fig, ax = plt.subplots(len(show), n, figsize=(3.3 * n, 13))
-    for row, i in enumerate(show):
-        for col, (name, maps) in enumerate(columns.items()):
-            ax[row, col].imshow(maps[row] > threshold_of.get(name, 0.5), cmap="gray")
-            ax[row, col].contour(masks[i], colors="cyan", linewidths=0.8)
-
-    for col, name in enumerate(columns):
-        ax[0, col].set_title(f"{name}  P > {threshold_of.get(name, 0.5):g}")
-    for a in ax.flat:
-        a.axis("off")
-    plt.tight_layout()
-    plt.show()
-
-
 HC_NAMES = ["intensity", "mean 5x5", "mean 15x15", "std 15x15", "gradient 15x15", "min 15x15", "max 15x15"]
 
 

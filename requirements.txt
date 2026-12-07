@@ -1,3 +1,14 @@
-# TODO: to be updated at the end of the project.
-# Intentionally empty for now: list here the packages (and versions) of the environment actually used
-# by the final notebooks (numpy, scipy, matplotlib, h5py, scikit-learn, keras, torch as Keras backend, joblib, ...).
+# Packages used by common.py and the notebooks (versions of the "cvdl" environment, Python 3.14).
+# Keras runs with PyTorch as backend (KERAS_BACKEND=torch): TensorFlow is not needed.
+# Install with:  pip install -r requirements.txt
+
+numpy==2.5.3            # arrays
+scipy==1.18.1           # ndimage: resize (zoom), filters of the hand-crafted features
+h5py==3.15.1            # reading the .mat files of the dataset (MATLAB v7.3 = HDF5)
+matplotlib==3.11.2      # figures and the animation of the scans
+pillow==12.3.0          # used by matplotlib for the jpeg frames of the animation
+scikit-learn==1.9.1     # LogReg, kNN, RF, SVM, MLP, metrics, GroupShuffleSplit
+joblib==1.6.0           # cache on disk and models saved in trained_models/
+torch==2.15.0           # backend of Keras
+keras==3.15.1           # MLP, CNN, FCN and U-Nets
+ipython==9.17.1         # HTML display of the animation in the notebooks
