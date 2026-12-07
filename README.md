@@ -67,4 +67,6 @@ The trained models are saved **by name** in [`trained_models/`](trained_models/)
 
 The first run on a new computer trains only the models that are not in `trained_models/` yet: the scikit-learn models (a few minutes, in `11_pixel` and `12_patch`) and the deeper U-Net of `23_unet_deep` (about 2 hours on a Mac).
 
-To merge them back into one notebook: put the notebooks one after the other, delete the setup cell at the beginning of each notebook after `00_data`, and paste the content of `common.py` in place of `from common import *`.
+Every notebook starts with a header (title, authors, the list of the notebooks with the current one marked) and an index of its sections.
+
+To merge them back into one notebook: put the notebooks one after the other, delete the header, the index and the *Setup* section at the beginning of each notebook after `00_data`, and paste the content of `common.py` in place of `from common import *`.
