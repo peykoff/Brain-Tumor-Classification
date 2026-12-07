@@ -257,7 +257,9 @@ def load_saved_keras(name, build, loss, metrics):
         raise FileNotFoundError(f"{path} not found: run the notebook of that part first, it trains and saves the network")
     model = build()
     model.compile(optimizer=keras.optimizers.Adam(learning_rate=0.001), loss=loss, metrics=metrics)   # as when it was trained
-    model.load_weights(path)
+    with warnings.catch_warnings():   # only the weights are saved, not the optimizer: Keras warns about it
+        warnings.filterwarnings("ignore", message="Skipping variable loading for optimizer")
+        model.load_weights(path)
     return model
 
 
