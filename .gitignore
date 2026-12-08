@@ -24,3 +24,4 @@ trained_models/*.joblib
 .ua
 # Office lock files
 ~$*
+kaggle_dataset/data/
