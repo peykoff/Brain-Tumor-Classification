@@ -22,3 +22,5 @@ venv/
 trained_models/*.joblib
 !trained_models/*-history.joblib
 .ua
+# Office lock files
+~$*
