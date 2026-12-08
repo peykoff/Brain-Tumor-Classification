@@ -8,7 +8,7 @@ The trained models, saved **by name**. When a file is here, the notebooks load i
 | `12_RF.joblib`, `12_SVM.joblib`, `12_MLP.joblib` | 1.2 classifiers on raw 15x15 patches | `12_patch` | no |
 | `12_hc_RF.joblib`, `12_hc_SVM.joblib`, `12_hc_MLP.joblib` | 1.2 classifiers on the 7 hand-crafted features | `12_patch` | no |
 | `12_RF_7x7.joblib` … `12_RF_63x63.joblib` | 1.2 Step 5, RF on patches of growing size | `12_patch` | no |
-| `13_MLP.weights.h5`, `13_CNN.weights.h5` | 1.3 MLP and CNN (Keras) | `13_nn_patch` | yes |
+| `13_CNN.weights.h5` | 1.3 CNN (Keras) | `13_nn_patch` | yes |
 | `21_FCN.weights.h5` | 2.1 FCN | `21_fcn` | yes |
 | `22_UNet.weights.h5` | 2.2 U-Net of the course notebook | `22_unet` | yes |
 | `23_UNet_deep.weights.h5` | 2.3 deeper U-Net | `23_unet_deep` | yes |

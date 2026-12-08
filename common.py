@@ -70,7 +70,7 @@ def model_name(model):
     if hasattr(model, "steps"):           # scikit-learn pipeline: name of its last step
         model = model.steps[-1][1]
     if hasattr(model, "layers"):          # Keras model
-        return "CNN" if any("Conv" in type(layer).__name__ for layer in model.layers) else "KerasMLP"
+        return "CNN"
     return type(model).__name__
 
 
@@ -640,22 +640,6 @@ def vec2im(X):
     return X.reshape(-1, P, P, 1)
 
 
-# MLP on the flattened 15x15 patch.
-def build_mlp():
-    mlp = Sequential()
-    mlp.add(keras.Input(shape=(P, P, 1)))
-    mlp.add(Flatten())                         # 15 x 15 x 1 becomes 225 values
-    mlp.add(Dense(128))
-    mlp.add(Activation("relu"))
-    mlp.add(Dropout(0.2))
-    mlp.add(Dense(64))
-    mlp.add(Activation("relu"))
-    mlp.add(Dropout(0.2))
-    mlp.add(Dense(1))
-    mlp.add(Activation("sigmoid"))
-    return mlp
-
-
 # CNN on the 15x15 patch.
 def build_cnn():
     cnn = Sequential()
@@ -863,9 +847,10 @@ def plot_predictions(model, ntest=8):
     fig, axs = plt.subplots(nrows=3, ncols=ntest, figsize=(16, 6.4))
     for ti in range(ntest):
         axs[0, ti].imshow(tx[ti, :, :, 0], cmap="gray")
+        axs[0, ti].contour(ty[ti, :, :, 0], colors="cyan", linewidths=0.8)
         axs[1, ti].imshow(tyhat[ti, :, :, 0], vmin=0, vmax=1)
         axs[2, ti].imshow(ty[ti, :, :, 0], vmin=0, vmax=1)
-    for row, name in enumerate(["image", "P(tumor)", "true mask"]):
+    for row, name in enumerate(["image (cyan = true tumor)", "P(tumor)", "true mask"]):
         axs[row, 0].set_title(name, loc="left", fontsize=9)
     for ax in axs.flatten():
         ax.axis("off")

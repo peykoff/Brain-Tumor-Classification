@@ -18,7 +18,7 @@ Images are resized to 256×256, and the split is done by patient (70 / 15 / 15),
 |---|---|
 | 1.1 | Pixel classifier on intensity only (logistic regression, kNN) |
 | 1.2 | 15×15 patches, raw pixels and hand-crafted features (logistic regression, random forest, MLP) |
-| 1.3 | MLP and CNN on patches (PyTorch) |
+| 1.3 | CNN on patches (Keras) |
 | 2.1 | Fully convolutional network: the patch CNN applied to the whole image in one pass |
 | 2.2 | U-Net trained on whole images with BCE + Dice loss |
 
@@ -56,7 +56,7 @@ While working, the single notebook is split into one notebook per part (run them
 | `00_data.ipynb` | dataset, visualization, split |
 | `11_pixel.ipynb` | 1.1 pixel classifier |
 | `12_patch.ipynb` | 1.2 patch classifier |
-| `13_nn_patch.ipynb` | 1.3 MLP and CNN on patches |
+| `13_nn_patch.ipynb` | 1.3 CNN on patches |
 | `21_fcn.ipynb` | 2.1 FCN |
 | `22_unet.ipynb` | 2.2 U-Net |
 | `23_unet_deep.ipynb` | 2.3 deeper U-Net, receptive field and tumor size |
