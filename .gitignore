@@ -25,3 +25,7 @@ trained_models/*.joblib
 # Office lock files
 ~$*
 kaggle_dataset/data/
+project_mri
+*.zip
+*.pdf
+project_rules.md
