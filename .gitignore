@@ -28,4 +28,5 @@ kaggle_dataset/data/
 project_mri
 *.zip
 *.pdf
+*.pptx
 project_rules.md
